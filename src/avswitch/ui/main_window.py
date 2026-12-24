@@ -441,6 +441,9 @@ class MainWindow(QMainWindow):
 
     def _set_mode(self, key: str) -> None:
         self.display_mode = key
+        btn = self.mode_btns.get(key)
+        if btn is not None and not btn.isChecked():
+            btn.setChecked(True)
         self.mode_desc.setText(self.mode_descs[key])
         # show mirror combo only in mirror mode
         for card in self.cards:
