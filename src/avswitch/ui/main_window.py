@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 from PySide6.QtCore import Qt, QTimer
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
     QCheckBox, QComboBox, QDialog, QFrame, QGridLayout, QHBoxLayout,
     QLabel, QMainWindow, QMessageBox, QPushButton, QScrollArea,
     QSlider, QTabWidget, QVBoxLayout, QWidget,
 )
 
-from .. import __version__, APP_NAME
+from .. import __version__, APP_NAME, APP_TITLE
 from ..audio import candidate_profiles, list_cards, list_sinks, \
     profile_kind, profile_sink_hint, set_card_profile, set_default_sink, \
     set_mute, set_volume, test_tone, type_label
@@ -22,17 +23,24 @@ from .monitor_card import MonitorCard
 MODE_KEYS = ("extend", "mirror", "single")
 
 
+def _theme_icon(*names: str) -> QIcon:
+    for n in names:
+        icon = QIcon.fromTheme(n)
+        if not icon.isNull():
+            return icon
+    return QIcon()
+
+
 class AboutDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowTitle(self.tr("About"))
-        self.setFixedSize(340, 260)
+        self.setFixedSize(340, 280)
         lay = QVBoxLayout(self)
         lay.setAlignment(Qt.AlignCenter)
         lay.setSpacing(10)
 
         from pathlib import Path
-        from PySide6.QtGui import QIcon
         icon = QLabel()
         svg = Path(__file__).parent.parent / "resources" / "avswitch.svg"
         if svg.exists():
@@ -47,6 +55,11 @@ class AboutDialog(QDialog):
         name.setAlignment(Qt.AlignCenter)
         name.setStyleSheet("font-weight: bold; font-size: 15px;")
         lay.addWidget(name)
+
+        title = QLabel(APP_TITLE)
+        title.setAlignment(Qt.AlignCenter)
+        title.setStyleSheet("font-size: 12px; color: #555;")
+        lay.addWidget(title)
 
         desc = QLabel(
             self.tr("X11系デスクトップ（Cinnamon / MATE / XFCE など）向けの\n"
@@ -167,7 +180,8 @@ class MainWindow(QMainWindow):
         root.setSpacing(0)
 
         self.refresh_btn = QPushButton(
-            "⟳ " + self.tr("システム構成を再取得"))
+            _theme_icon("view-refresh", "gtk-refresh"),
+            self.tr("システム構成を再取得"))
         self.refresh_btn.clicked.connect(self.refresh)
 
         # tabs + refresh button
@@ -252,14 +266,19 @@ class MainWindow(QMainWindow):
         bar.addSpacing(24)
         bar.addWidget(self.refresh_btn)
         bar.addSpacing(8)
-        self.save_btn = QPushButton(self.tr("保存"))
+        self.save_btn = QPushButton(
+            _theme_icon("document-save"), self.tr("保存"))
         self.save_btn.clicked.connect(self._save_profile)
         bar.addWidget(self.save_btn)
-        self.apply_btn = QPushButton(self.tr("適用"))
+        self.apply_btn = QPushButton(
+            _theme_icon("dialog-ok-apply", "dialog-apply",
+                        "object-select", "emblem-ok"),
+            self.tr("適用"))
         self.apply_btn.setDefault(True)
         self.apply_btn.clicked.connect(self._apply_video)
         bar.addWidget(self.apply_btn)
-        about_btn = QPushButton(self.tr("About"))
+        about_btn = QPushButton(
+            _theme_icon("help-about"), self.tr("About"))
         about_btn.clicked.connect(lambda: AboutDialog(self).exec())
         bar.addWidget(about_btn)
         lay.addLayout(bar)
@@ -271,7 +290,13 @@ class MainWindow(QMainWindow):
 
         # volume + mute row
         vol_row = QHBoxLayout()
-        vol_row.addWidget(QLabel("🔊"))
+        vol_icon = QLabel()
+        _pm = _theme_icon("audio-volume-high").pixmap(16, 16)
+        if _pm.isNull():
+            vol_icon.setText("🔊")
+        else:
+            vol_icon.setPixmap(_pm)
+        vol_row.addWidget(vol_icon)
         self.volume_slider = QSlider(Qt.Horizontal)
         self.volume_slider.setRange(0, 100)
         self.volume_slider.setValue(100)
@@ -292,11 +317,14 @@ class MainWindow(QMainWindow):
         lay.addStretch(1)
 
         bar = QHBoxLayout()
-        self.test_btn = QPushButton(self.tr("テスト再生"))
+        self.test_btn = QPushButton(
+            _theme_icon("media-playback-start", "media-play"),
+            self.tr("テスト再生"))
         self.test_btn.clicked.connect(self._test_tone)
         bar.addWidget(self.test_btn)
         bar.addStretch(1)
-        about_btn = QPushButton(self.tr("About"))
+        about_btn = QPushButton(
+            _theme_icon("help-about"), self.tr("About"))
         about_btn.clicked.connect(lambda: AboutDialog(self).exec())
         bar.addWidget(about_btn)
         lay.addLayout(bar)

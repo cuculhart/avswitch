@@ -55,7 +55,7 @@ class TrayApp:
         app.setWindowIcon(self._icon())
         self.tray = QSystemTrayIcon(self._icon(), app)
         menu = QMenu()
-        act_open = QAction(APP_NAME, menu)
+        act_open = QAction(self._icon(), APP_NAME, menu)
         act_open.triggered.connect(self.show_window)
         menu.addAction(act_open)
         menu.addSeparator()
@@ -64,12 +64,14 @@ class TrayApp:
             QCoreApplication.translate("Tray", "自動起動"), menu)
         self.act_autostart.setCheckable(True)
         self.act_autostart.setChecked(_autostart_enabled())
+        self.act_autostart.setIcon(QIcon.fromTheme("system-run"))
         self.act_autostart.toggled.connect(
             lambda c: _write_autostart(c))
         menu.addAction(self.act_autostart)
 
         # language submenu (manual override -> persisted, needs restart)
         lang_menu = menu.addMenu(
+            QIcon.fromTheme("preferences-desktop-locale"),
             QCoreApplication.translate("Tray", "言語 / Language"))
         lang_group = QActionGroup(menu)
         lang_group.setExclusive(True)
@@ -84,6 +86,7 @@ class TrayApp:
 
         menu.addSeparator()
         act_quit = QAction(
+            QIcon.fromTheme("application-exit"),
             QCoreApplication.translate("Tray", "終了"), menu)
         act_quit.triggered.connect(app.quit)
         menu.addAction(act_quit)

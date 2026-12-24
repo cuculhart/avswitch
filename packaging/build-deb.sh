@@ -47,7 +47,9 @@ chmod 755 "${ROOT}/usr/bin/avswitch"
 cat > "${ROOT}/usr/share/applications/avswitch.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
-Name=cuculhart AV Output Switcher for X11
+Name=SHIRUBAL
+GenericName=AV Output Switcher
+GenericName[ja]=映像・音声出力切替ツール
 Comment=Display and audio output switcher for X11 desktops (Cinnamon/MATE/XFCE)
 Comment[ja]=X11系デスクトップ（Cinnamon / MATE / XFCE など）向けの映像・音声出力切替ツール
 Exec=/usr/bin/avswitch

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "avswitch"
-version = "0.2.1"
-description = "cuculhart AV Output Switcher for X11 — display & audio output switcher for X11 DEs (Cinnamon/MATE/XFCE)"
+version = "0.3.0"
+description = "SHIRUBAL — cuculhart AV Output Switcher for X11 — display & audio output switcher for X11 DEs (Cinnamon/MATE/XFCE)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

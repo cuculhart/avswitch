@@ -1,4 +1,4 @@
-# cuculhart AV Output Switcher for X11
+# cuculhart AV Output Switcher for X11 「SHIRUBAL」
 
 [English README](README.md)
 
