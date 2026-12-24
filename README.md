@@ -33,7 +33,7 @@ outputs** from a GUI — no command line required.
 - Single instance — re-launch raises the existing window
 - About dialog (version, https://cuculhart.com)
 - Refresh button rescans the system configuration
-- Japanese / English i18n ready (planned)
+- Japanese / English UI (tray menu; applied on next launch)
 
 ## Requirements
 
@@ -49,7 +49,6 @@ outputs** from a GUI — no command line required.
 ### From source
 
 ```bash
-cd app
 python3 -m pip install --user PySide6
 python3 -m pip install --user -e .
 avswitch
@@ -57,13 +56,12 @@ avswitch
 
 ### .deb package
 
-Planned — see `packaging/` and `../backlog.md`.
+Download `avswitch-0.3.0-amd64.deb` from the
+[Releases](https://github.com/cuculhart/avswitch/releases) page, then:
 
-## Project docs
-
-- Design: `../design.md`
-- Tasks & bug tracker: `../backlog.md`
-- UI mockup: `../ui-mock.html`
+```bash
+sudo dpkg -i avswitch-0.3.0-amd64.deb
+```
 
 ## License
 

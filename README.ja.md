@@ -33,7 +33,7 @@ Linux Mint 系デスクトップ（**Cinnamon / MATE / XFCE**、X11）向けの
 - 単一インスタンス（二重起動で既存ウィンドウを前面表示）
 - About ダイアログ（バージョン、https://cuculhart.com）
 - 「システム構成を再取得」ボタン
-- 日本語 / English 切替（予定）
+- 日本語 / English 切替（トレイメニュー、次回起動時に適用）
 
 ## 動作要件
 
@@ -49,7 +49,6 @@ Linux Mint 系デスクトップ（**Cinnamon / MATE / XFCE**、X11）向けの
 ### ソースから
 
 ```bash
-cd app
 python3 -m pip install --user PySide6
 python3 -m pip install --user -e .
 avswitch
@@ -57,13 +56,12 @@ avswitch
 
 ### .deb パッケージ
 
-準備中 — `packaging/` と `../backlog.md` を参照。
+[Releases](https://github.com/cuculhart/avswitch/releases) ページから
+`avswitch-0.3.0-amd64.deb` をダウンロードして:
 
-## ドキュメント
-
-- 設計書: `../design.md`
-- 実装タスク・バグ管理: `../backlog.md`
-- UI モック: `../ui-mock.html`
+```bash
+sudo dpkg -i avswitch-0.3.0-amd64.deb
+```
 
 ## ライセンス
 
