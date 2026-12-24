@@ -5,6 +5,34 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-24
+
+### Added
+
+- **DE support**: DE detection (`de.py`); Cinnamon backend via
+  `org.Cinnamon` D-Bus (workspace listing/activation, best-effort);
+  XFCE persistence via `xfconf-query` (`/avswitch` profile)
+- **i18n**: JP/EN switching — all UI strings externalized
+  (`tr()` + `.ts`/`.qm`), OS-locale detection on first launch,
+  manual override persisted and selectable from tray menu
+- **Icon**: `avswitch.svg` for tray, window, About and .desktop
+- **Hotplug**: auto-refresh on monitor plug/unplug via
+  `/sys/class/drm` connector status polling
+- **Display**: actual display mode detection on refresh
+  (Single / Mirror / Extend inferred from enabled monitors'
+  positions and resolutions)
+- **Audio tab**: About button added
+- **Packaging**: `packaging/build-deb.sh` produces
+  `dist/avswitch-x.y.z-amd64.deb` (PySide6 vendored, ~57 MB)
+
+### Fixed
+
+- Black screen after DE-switch login caused by stale
+  `monitors.xml` (eDP-1 OFF + HDMI @120Hz modeset failure);
+  XFCE `ActiveProfile` now backed by real profile data (BUG-006)
+- Raw `<span>` markup shown on audio buttons (BUG-007)
+- Startup display mode not matching actual state (BUG-008)
+
 ## [0.1.0] - 2026-12-24
 
 First functional release. Tray-resident display & audio output switcher
