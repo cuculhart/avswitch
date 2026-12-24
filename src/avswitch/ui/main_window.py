@@ -358,14 +358,29 @@ class MainWindow(QMainWindow):
                 card.enabled_check.setEnabled(False)
                 add_card(card)
 
-        # auto-select display mode based on connected monitor count.
-        # only force single when there is nothing to extend to;
-        # never override the user's explicit single choice.
-        if len(connected) <= 1:
-            self._set_mode("single")
-        elif len(connected) >= 2 and self.display_mode not in (
-                "extend", "mirror", "single"):
-            self._set_mode("extend")
+        # auto-detect display mode from the actual current state, but
+        # only when the monitor configuration changed — never override
+        # the user's explicit selection on a plain refresh (BUG-002).
+        sig = tuple(sorted(
+            (m.name, m.enabled,
+             (m.mode.width, m.mode.height) if m.mode else None,
+             m.position)
+            for m in connected))
+        if sig != getattr(self, "_monitor_sig", None):
+            self._monitor_sig = sig
+            self._set_mode(self._detect_mode(connected))
+
+    @staticmethod
+    def _detect_mode(connected: list[Monitor]) -> str:
+        on = [m for m in connected if m.enabled]
+        if len(on) <= 1:
+            return "single"
+        positions = {m.position for m in on}
+        sizes = {(m.mode.width, m.mode.height)
+                 for m in on if m.mode is not None}
+        if len(positions) == 1 and len(sizes) == 1:
+            return "mirror"
+        return "extend"
 
     def _rebuild_audio(self) -> None:
         while self.audio_grid.count():
