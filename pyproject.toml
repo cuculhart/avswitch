@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "avswitch"
+version = "0.1.0"
+description = "cuculhart AV Output Switcher for X11 — display & audio output switcher for X11 DEs (Cinnamon/MATE/XFCE)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "cuculhart" }]
+dependencies = [
+    "PySide6>=6.6",
+]
+
+[project.scripts]
+avswitch = "avswitch.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+avswitch = ["i18n/*.qm", "resources/*.svg"]
